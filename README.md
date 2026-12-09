@@ -1,11 +1,30 @@
 # ft2-clone-wasm
 
-FastTracker II clone compiled for the browser. The upstream submodule remains unchanged; browser adaptations live in src/.
+Use FastTracker on your phone, with an on-screen keyboard and touch controls.
 
 [Open FT2 in your browser](https://ft2-wasm.netlify.app/ft2-clone)
 
-Based on [8bitbubsy's ft2-clone](https://github.com/8bitbubsy/ft2-clone). See also [pt2-clone-wasm](https://github.com/lapekale/pt2-clone-wasm), the browser version of 8bitbubsy's [pt2-clone](https://github.com/8bitbubsy/pt2-clone).
+[![FT2 with on-screen controls](docs/screenshot.png)](https://ft2-wasm.netlify.app/ft2-clone)
 
-Run `source ../emsdk/emsdk_env.sh` and `make`, then `make serve`. Serve the generated www directory from the same origin as pt2-clone-wasm to share /schwember browser storage.
+The tracker is based on [8bitbubsy's original ft2-clone](https://github.com/8bitbubsy/ft2-clone). Thank you, 8bitbubsy! The original source is kept unchanged. A small shim and build-time patches connect it to the browser when building WebAssembly.
 
-The FT2 submodule is unchanged; src/prepare_ft2.py creates adapted copies for the build. PT2 and FT2 must be served from the same origin to share browser storage. Close one tracker before using the other: simultaneous open sessions can overwrite each other’s filesystem changes. The inherited Undo and Redo touch buttons are disabled because FT2 does not implement the PT2 pattern undo shortcut.
+The web file manager lets you add and retrieve modules and samples from the tracker's browser storage.
+
+See also my [pt2-clone-wasm](https://github.com/lapekale/pt2-clone-wasm), another tracker for the web with an on-screen keyboard.
+
+## Build
+
+```sh
+git clone --recurse-submodules https://github.com/lapekale/ft2-clone-wasm.git
+source ~/emsdk/emsdk_env.sh
+make
+make serve
+```
+
+Open http://localhost:8000/.
+
+PT2 and FT2 share browser storage only when served from the same origin. Close one before using the other to avoid overwriting files.
+
+## License
+
+The WebAssembly wrapper uses the [VibeCoded AI-Slop License](LICENSE). The original tracker submodule and other third-party components keep their own licenses.
