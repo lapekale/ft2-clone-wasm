@@ -1,0 +1,29 @@
+{
+  "background_color": "#000000",
+  "description": "FastTracker II clone running in the browser.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "name": "Fasttracker II clone",
+  "short_name": "FT2",
+  "start_url": "./ft2-clone.html",
+  "theme_color": "#000000"
+}
