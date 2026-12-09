@@ -103,6 +103,16 @@
 
 #ifdef FT2_WASM
 #include "ft2_hpc.h"
+#include "ft2_config.h"
+
+/* Touch needs a tracker-drawn pointer; the browser cannot move an OS cursor. */
+extern void __real_loadConfigOrSetDefaults(void);
+void __wrap_loadConfigOrSetDefaults(void)
+{
+    __real_loadConfigOrSetDefaults();
+    config.specialFlags2 &= ~HARDWARE_MOUSE;
+}
+
 #else
 #include "pt2_hpc.h"
 #endif
